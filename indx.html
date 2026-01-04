@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Login System</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#111,#000);
+    font-family:Arial;
+    color:white;
+}
+
+/* กล่อง Login */
+.login{
+    background:rgba(0,0,0,0.75);
+    padding:30px;
+    width:320px;
+    border-radius:12px;
+    box-shadow:0 0 20px red;
+    text-align:center;
+}
+
+.login h2{
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:6px;
+    border:none;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#b00000;
+    border:none;
+    border-radius:6px;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* ผีเต็มจอ */
+#ghost{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    display:none;
+    z-index:9999;
+}
+
+#ghost img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    animation:shake 0.08s infinite;
+}
+
+@keyframes shake{
+    0%{transform:translate(0,0);}
+    25%{transform:translate(10px,-10px);}
+    50%{transform:translate(-10px,10px);}
+    75%{transform:translate(10px,10px);}
+    100%{transform:translate(-10px,-10px);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="login">
+    <h2>🔐 เข้าสู่ระบบ</h2>
+    <input type="text" placeholder="Username">
+    <input type="password" placeholder="Password">
+    <button onclick="jumpscare()">Login</button>
+</div>
+
+<div id="ghost">
+    <img src="3.jpg">
+    <audio id="sound" src="1.mp4"></audio>
+</div>
+
+<script>
+function jumpscare(){
+    document.getElementById("ghost").style.display="block";
+    document.getElementById("sound").play();
+}
+</script>
+
+</body>
+</html>
